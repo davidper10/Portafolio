@@ -3,7 +3,6 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { Routes, Route, Link } from 'react-router-dom';
 import {
   GitBranch,
-  Globe,
   Mail,
   ExternalLink,
   ChevronDown,
@@ -14,7 +13,8 @@ import {
   GraduationCap,
   BookOpen,
   BrainCircuit,
-  Award
+  Award, 
+  UserRound
 } from "lucide-react";
 
 // --- Imágenes ---
@@ -128,11 +128,9 @@ const Hero = () => {
               <span className="relative z-10">Explorar Proyectos</span>
               <motion.div className="absolute inset-0 bg-zinc-200 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
             </a>
-            <a href="#sobre-mí">
-              <button className="px-8 py-4 border border-white/20 text-white font-bold rounded-full hover:bg-white/5 transition-all">
-                Mi Trayectoria
-              </button>
-            </a>
+            <a href="/cv.pdf" download className="px-8 py-4 border border-white/20 text-white font-bold rounded-full hover:bg-white/5 transition-all">
+                Descargar CV 
+              </a>
           </div>
         </motion.div>
       </div>
@@ -395,14 +393,14 @@ const ProjectCard = ({ project, index }) => {
         <p className="text-zinc-400 max-w-md mb-6 transition-opacity duration-500 opacity-0 group-hover:opacity-100">
           {project.description}
         </p>
-        {/*<div className="flex gap-4 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0">
+        <div className="flex gap-4 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0">
           <Link to={`/${project.site}`} className="flex items-center gap-2 text-sm font-bold border-b border-white pb-1">
-            Ver Demo <ExternalLink size={14} />
+            Ver Información <ExternalLink size={14} />
           </Link>
-          <a href="#" className="flex items-center gap-2 text-sm font-bold border-b border-white/30 pb-1 hover:border-white transition-colors">
+          {/*<a href="#" className="flex items-center gap-2 text-sm font-bold border-b border-white/30 pb-1 hover:border-white transition-colors">
             Github <GitBranch size={14} />
-          </a>
-        </div>*/}
+          </a>*/}
+        </div>
       </div>
     </motion.div>
   );
@@ -460,22 +458,22 @@ const Portfolio = () => {
 const Experience = () => {
   const items = [
     {
-      role: 'Ingeniero Informático',
-      company: 'Freelance / Proyectos propios',
-      period: '2021 - Presente',
-      details: 'Desarrollo full-stack, integración de modelos de IA y despliegues en entornos productivos.'
+      role: 'Analista Informático',
+      company: 'Eroski SC',
+      period: '2024 - Presente',
+      details: 'Realizo el análisis detallado del correcto funcionamiento del nuevo software, identificando y documentando posibles anomalías. Diseño y preparo el proceso de instalación y despliegue (deployment) para minimizar riesgos y asegurar una transición fluida a entornos productivos.'
     },
     {
-      role: 'Desarrollador Backend',
-      company: 'Agencia Digital',
-      period: '2018 - 2021',
-      details: 'APIs, bases de datos relacionales y optimización de rendimiento.'
+      role: 'Técnico informático',
+      company: 'Grupo Elastorsa',
+      period: 'Enero 2024 - Julio 2024',
+      details: 'Mantenimiento informático integral que incluyó la administración de sistemas ERP y la configuración de infraestructura de red. Contribución directa a la eficiencia operativa mediante la programación de scripts y el desarrollo de un Workbench para la mejora continua de flujos de trabajo internos.'
     },
     {
-      role: 'Ingeniero de Datos (Prácticas)',
-      company: 'Centro de Investigación',
-      period: '2017 - 2018',
-      details: 'Procesamiento de datos, pipelines y extracción de información de documentos.'
+      role: 'Investigador',
+      company: 'Universidad de La Rioja',
+      period: '2023 - 2025',
+      details: 'Digitalización Masiva de diccionario antiguo con enfoque en la preservación cultural. Implementación de OCR avanzado y desarrollo de algoritmos de post-procesamiento (análisis y filtrado) para maximizar la precisión de la transcripción. Resultado: Creación de una plataforma web con consulta dinámica para acceso eficiente.'
     }
   ];
 
@@ -505,6 +503,18 @@ const Experience = () => {
 
 // --- CONTACTO ---
 const Contact = () => {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const subject = `Propuesta desde portafolio - ${name || 'Contacto'}`;
+    const body = `Nombre: ${name}\nEmail: ${email}\n\nMensaje:\n${message}`;
+    const mailto = `mailto:davidper2100@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+  };
+
   return (
     <section id="contacto" className="py-32 px-6 bg-black relative overflow-hidden">
       {/* Decorative Blur */}
@@ -526,22 +536,47 @@ const Contact = () => {
             <div>
               <h3 className="text-zinc-500 font-bold uppercase tracking-widest text-xs mb-6">Redes</h3>
               <div className="flex gap-6">
-                {[GitBranch, Globe, Globe, Mail].map((Icon, i) => (
-                  <a key={i} href="#" className="p-4 rounded-full border border-white/10 hover:bg-white hover:text-black transition-all">
-                    <Icon size={20} />
-                  </a>
-                ))}
+                <a href="https://github.com/davidper10" target="_blank" rel="noopener noreferrer" className="p-4 rounded-full border border-white/10 hover:bg-white hover:text-black transition-all">
+                  <GitBranch size={20} />
+                </a>
+                <a href="mailto:davidper2100@gmail.com" className="p-4 rounded-full border border-white/10 hover:bg-white hover:text-black transition-all">
+                  <Mail size={20} />
+                </a>
+                <a href="https://www.instagram.com/davidper10" target="_blank" rel="noopener noreferrer" className="p-4 rounded-full border border-white/10 hover:bg-white hover:text-black transition-all">
+                  <UserRound size={20} />
+                </a>
               </div>
             </div>
           </div>
 
-          <form className="space-y-6">
+          <form className="space-y-6" onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <input type="text" placeholder="Nombre" className="bg-transparent border-b border-white/20 py-4 focus:border-white outline-none transition-all w-full" />
-              <input type="email" placeholder="Email" className="bg-transparent border-b border-white/20 py-4 focus:border-white outline-none transition-all w-full" />
+              <input
+                type="text"
+                placeholder="Nombre"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="bg-transparent border-b border-white/20 py-4 focus:border-white outline-none transition-all w-full"
+              />
+              <input
+                type="email"
+                placeholder="Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="bg-transparent border-b border-white/20 py-4 focus:border-white outline-none transition-all w-full"
+              />
             </div>
-            <textarea placeholder="Tu mensaje" rows="4" className="bg-transparent border-b border-white/20 py-4 focus:border-white outline-none transition-all w-full resize-none" />
-            <button className="flex items-center gap-3 px-10 py-5 bg-white text-black font-black rounded-full hover:scale-105 transition-transform group">
+            <textarea
+              placeholder="Tu mensaje"
+              rows="4"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              className="bg-transparent border-b border-white/20 py-4 focus:border-white outline-none transition-all w-full resize-none"
+            />
+            <button
+              type="submit"
+              className="flex items-center gap-3 px-10 py-5 bg-white text-black font-black rounded-full hover:scale-105 transition-transform group"
+            >
               Enviar Propuesta
               <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" />
             </button>
@@ -642,7 +677,7 @@ export default function App() {
                   <Portfolio />
                   <Experience />
                   
-                  {/* Featured Quote Section */}
+                  {/* Featured Quote Section 
                   <section className="py-40 bg-zinc-950 border-y border-white/5 overflow-hidden">
                      <motion.div 
                       initial={{ opacity: 0, scale: 0.9 }}
@@ -655,7 +690,7 @@ export default function App() {
                       </h2>
                     </motion.div>
                   </section>
-
+                  */}
                   <Contact />
                 </main>
 
