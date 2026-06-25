@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { Routes, Route, Link } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import {
   GitBranch,
   Mail,
@@ -649,60 +650,63 @@ export default function App() {
   });
 
   return (
-    <Routes>
-      <Route
-        path="/"
-        element={
-          <div className="bg-black text-white selection:bg-white selection:text-black font-sans antialiased">
-            <AnimatePresence>
-              {loading && <Loader onFinished={() => setLoading(false)} />}
-            </AnimatePresence>
+    <>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <div className="bg-black text-white selection:bg-white selection:text-black font-sans antialiased">
+              <AnimatePresence>
+                {loading && <Loader onFinished={() => setLoading(false)} />}
+              </AnimatePresence>
 
-            {!loading && (
-              <>
-                <CustomCursor />
-                
-                {/* Progress Bar */}
-                <motion.div
-                  className="fixed top-0 left-0 right-0 h-[2px] bg-white z-[60] origin-left"
-                  style={{ scaleX }}
-                />
-
-                <Navbar />
-                
-                <main>
-                  <Hero />
-                  <Skills />
-                  <Education />
-                  <Portfolio />
-                  <Experience />
+              {!loading && (
+                <>
+                  <CustomCursor />
                   
-                  {/* Featured Quote Section 
-                  <section className="py-40 bg-zinc-950 border-y border-white/5 overflow-hidden">
-                     <motion.div 
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 1 }}
-                      className="max-w-4xl mx-auto px-6 text-center"
-                    >
-                      <h2 className="text-4xl md:text-6xl font-medium italic leading-tight text-zinc-300">
-                        El diseño no es solo lo que se ve, <span className="text-white font-bold not-italic">es cómo se siente</span> al interactuar con él.
-                      </h2>
-                    </motion.div>
-                  </section>
-                  */}
-                  <Contact />
-                </main>
+                  {/* Progress Bar */}
+                  <motion.div
+                    className="fixed top-0 left-0 right-0 h-[2px] bg-white z-[60] origin-left"
+                    style={{ scaleX }}
+                  />
 
-                <Footer />
-              </>
-            )}
-          </div>
-        }
-      />
-      <Route path="/diccionario" element={<DiccionarioMusicaProject />} />
-      <Route path="/chatbot" element={<ChatbotNLPProject />} />
-      <Route path="/dailyfit" element={<DailyFitMobileProject />} />
-    </Routes>
+                  <Navbar />
+                  
+                  <main>
+                    <Hero />
+                    <Skills />
+                    <Education />
+                    <Portfolio />
+                    <Experience />
+                    
+                    {/* Featured Quote Section 
+                    <section className="py-40 bg-zinc-950 border-y border-white/5 overflow-hidden">
+                       <motion.div 
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 1 }}
+                        className="max-w-4xl mx-auto px-6 text-center"
+                      >
+                        <h2 className="text-4xl md:text-6xl font-medium italic leading-tight text-zinc-300">
+                          El diseño no es solo lo que se ve, <span className="text-white font-bold not-italic">es cómo se siente</span> al interactuar con él.
+                        </h2>
+                      </motion.div>
+                    </section>
+                    */}
+                    <Contact />
+                  </main>
+
+                  <Footer />
+                </>
+              )}
+            </div>
+          }
+        />
+        <Route path="/diccionario" element={<DiccionarioMusicaProject />} />
+        <Route path="/chatbot" element={<ChatbotNLPProject />} />
+        <Route path="/dailyfit" element={<DailyFitMobileProject />} />
+      </Routes>
+      <SpeedInsights />
+    </>  
   );
 }
